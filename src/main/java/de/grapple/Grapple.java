@@ -31,7 +31,6 @@ public class Grapple implements ModInitializer {
                 .copyTag().getStringOr("grapple", "");
             if (type.isEmpty()) return InteractionResult.PASS;
             if (level.isClientSide() || !(player instanceof ServerPlayer sp)) return InteractionResult.SUCCESS;
-            if (sp.getCooldowns().isOnCooldown(stack)) return InteractionResult.SUCCESS;
 
             ServerLevel world = (ServerLevel) level;
             double range = type.equals("diamond") ? 40 : 20;
@@ -56,7 +55,6 @@ public class Grapple implements ModInitializer {
 
             world.playSound(null, sp.blockPosition(), SoundEvents.FISHING_BOBBER_THROW,
                 SoundSource.PLAYERS, 1F, 0.6F);
-            sp.getCooldowns().addCooldown(stack, 30);
             stack.hurtAndBreak(1, sp, hand);
             return InteractionResult.SUCCESS;
         });
